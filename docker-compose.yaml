@@ -24,6 +24,14 @@ services:
     image: redis:7
     container_name: network-assessment-redis
     restart: unless-stopped
+
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD}
+
     ports:
       - "10.138.0.2:6379:6379"
     volumes:

@@ -4,8 +4,8 @@
 
 INSERT INTO targets (name, ip_address, location, description)
 VALUES
-    ('My Test Server', '127.0.0.1', 'Local',
-        'My own server used for testing');
+    ('GCP Target', '10.128.0.2', 'us-central1',
+        'Dedicated GCP VM running iperf3 server');
 
 
 -- ==========================================
