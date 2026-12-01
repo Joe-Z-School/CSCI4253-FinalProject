@@ -43,7 +43,7 @@ redisClient = redis.Redis(
     db=0,
     decode_responses=True,
     socket_timeout=None,
-    socket_connection_timeout=5
+    socket_connect_timeout=5
 )
 
 logging.info(
