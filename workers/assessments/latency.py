@@ -12,7 +12,7 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 
-def test_tcp_latency(ip: str, port: int = 8000, timeout: float = 3.0) -> float | None:
+def test_tcp_latency(ip: str, port: int = 5201, timeout: float = 3.0) -> float | None:
     start_time = time.perf_counter()
     try:
         with socket.create_connection((ip, port), timeout=timeout):
