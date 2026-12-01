@@ -1,6 +1,6 @@
 Flask
 psycopg[binary]
 redis
-dotenv
+python-dotenv
 icmplib
 iperf3

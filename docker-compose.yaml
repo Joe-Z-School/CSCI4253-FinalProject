@@ -12,7 +12,7 @@ services:
       POSTGRES_DB: ${DB_NAME}
 
     ports:
-      - "5432:5432"
+      - "10.138.0.2:5432:5432"
 
     volumes:
       # The persistant storage for the PostgreSQL database
@@ -25,7 +25,7 @@ services:
     container_name: network-assessment-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "10.138.0.2:6379:6379"
     volumes:
       - redis_data:/data
 

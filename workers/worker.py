@@ -6,14 +6,15 @@ import redis
 import json
 from dotenv import load_dotenv
 
+# Load environment variables first
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '.'))
+load_dotenv(os.path.join(BASE_DIR, '.env'))
+
 from assessments.tcp_connectivity import run_tcp_connectivity
 from assessments.latency import run_latency
 from assessments.packetloss import run_packetloss
 from assessments.throughput import run_throughput
 
-# Load environment variables first
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '.'))
-load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 logging.basicConfig(
     level=logging.INFO,
