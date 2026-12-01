@@ -3,7 +3,7 @@
 
 import os
 
-from flask import Flask
+from flask import Flask, redirect, url_for
 from dotenv import load_dotenv
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -36,6 +36,13 @@ app.register_blueprint(targets_bp, url_prefix="/targets")
 
 app.register_blueprint(agents_bp, url_prefix="/agents")
 
+'''
+This specific route is to redirect a user to the dashboard main
+page if they try to access http//url/
+'''
+@app.route("/")
+def home():
+    return redirect(url_for("dashboard.dashboard_index"))
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0",port=5000,debug=False)
